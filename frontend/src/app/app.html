@@ -1,0 +1,78 @@
+<div class="background">
+
+  <div class="container">
+
+    <header class="hero">
+
+      <h1>
+        Clasificador Inteligente de Tumores Cerebrales
+      </h1>
+
+      <p>
+        Sistema basado en Inteligencia Artificial utilizando
+        Angular + Flask + TensorFlow Lite
+      </p>
+
+    </header>
+
+    <div class="upload-card">
+
+      <input
+        type="file"
+        accept="image/*"
+        (change)="handleFileChange($event)"
+      />
+
+      <button (click)="handleSubmit()">
+        Analizar Imagen
+      </button>
+
+    </div>
+
+    <main class="content">
+
+      <section class="left">
+
+        <div *ngIf="imageUrl" class="card">
+
+          <h2>Imagen Analizada</h2>
+
+          <img
+            [src]="imageUrl"
+            class="preview-img"
+          />
+
+        </div>
+
+        <div *ngIf="prediction" class="card result-card">
+
+          <h2>Resultado del Modelo</h2>
+
+          <p class="prediction-text">
+            {{ prediction }}
+          </p>
+
+        </div>
+
+      </section>
+
+      <section class="right">
+
+        <div *ngIf="probs" class="card">
+
+          <h2>Probabilidades por Clase</h2>
+
+          <img
+            [src]="graphUrl"
+            class="chart-img"
+          />
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+</div>
