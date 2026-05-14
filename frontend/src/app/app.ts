@@ -12,7 +12,7 @@ import { CommonModule } from '@angular/common';
 
 export class App {
 
-  API_URL = 'http://localhost:5000';
+  API_URL = 'https://angular-modelo-predictivo-cc1m.onrender.com';
 
   image: File | null = null;
 
